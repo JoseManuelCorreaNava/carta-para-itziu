@@ -1,0 +1,116 @@
+/* Reseteo básico y fuente muy legible */
+body {
+    margin: 0;
+    /* Usando una fuente clara y elegante para que la carta se entienda perfecto */
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #fdf2f8; 
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden; /* Evita que la pantalla se mueva a los lados con los kanjis */
+}
+
+/* 1. Imagen de fondo tenue */
+body::before {
+    content: "";
+    position: fixed; /* Se queda fijo aunque bajes la página */
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('fondo.jpg'); 
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15; /* Súper tenue para que no tape el texto */
+    z-index: -2; /* Hasta atrás de todo */
+}
+
+/* Contenedores principales */
+.pantalla {
+    width: 90%;
+    max-width: 650px;
+    padding: 20px;
+    position: relative;
+    z-index: 10; /* La carta queda por encima de todo */
+}
+
+.oculto {
+    display: none;
+}
+
+/* Estilos del botón */
+button {
+    background-color: #ec4899;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, background-color 0.2s;
+    font-family: 'Arial', sans-serif;
+}
+
+button:hover {
+    background-color: #be185d;
+    transform: scale(1.05);
+}
+
+/* Estilos del "papel" de la carta */
+.papel {
+    background-color: rgba(255, 255, 255, 0.85); /* Fondo blanquito para mayor legibilidad */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: left;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* Animación para cuando aparece la carta */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.mostrar {
+    display: block;
+    animation: aparecer 1.5s ease-out forwards;
+}
+
+/* 2. Estilos para los Kanjis flotantes */
+.kanji-burbuja {
+    position: fixed;
+    bottom: -50px;
+    color: #8b0000; /* Rojo sangre */
+    font-weight: bold;
+    opacity: 0.6;
+    animation: flotar linear infinite;
+    z-index: -1; /* Detrás de la carta, delante del fondo */
+    pointer-events: none;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* 3. Estilos de las 5 fotos laterales */
+.foto-flotante {
+    position: fixed; 
+    width: 180px; 
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    opacity: 0; /* Ocultas al inicio */
+    transition: opacity 2s ease-in; /* Aparecen suavecito */
+    z-index: 1; /* Detrás de la carta */
+    pointer-events: none;
+}
+
+/* Posiciones basadas en tus marcas */
+#foto1 { top: 10%; left: 3%; transform: rotate(-8deg); }
+#foto2 { top: 45%; left: 8%; transform: rotate(5deg); }
+#foto3 { bottom: 10%; left: 3%; transform: rotate(-5deg); }
+#foto4 { top: 15%; right: 3%; transform: rotate(7deg); }
+#foto5 { bottom: 15%; right: 5%; transform: rotate(-6deg); }
